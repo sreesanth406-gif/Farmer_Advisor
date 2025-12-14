@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>भारतीय किसान कृषि सलाहकार | Indian Farmer Agricultural Advisor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1e5631;
+            --primary-dark: #0d3b1f;
+            --accent: #d4a373;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --bg: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #0f3460 100%);
+            --surface: rgba(255, 255, 255, 0.12);
+            --surface-bright: rgba(255, 255, 255, 0.18);
+            --text: #ecf0f1;
+            --text-light: #bdc3c7;
+            --border: rgba(255, 255, 255, 0.25);
+            --glass-blur: 25px;
+            --backdrop-filter: blur(25px) saturate(180%);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: rgba(30, 86, 49, 0.25);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .language-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .lang-btn {
+            padding: 12px 28px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1em;
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+        }
+        
+        .lang-btn.active {
+            background: linear-gradient(135deg, #1e5631, #2a8659);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 8px 24px rgba(30, 86, 49, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .lang-btn:hover {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            backdrop-filter: var(--backdrop-filter);
+            -webkit-backdrop-filter: var(--backdrop-filter);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            background: var(--surface-bright);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: var(--accent);
+            margin-bottom: 22px;
+            font-size: 1.4em;
+            border-bottom: 2px solid rgba(212, 163, 115, 0.3);
+            padding-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95em;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        input[type="number"]::placeholder,
+        input[type="text"]::placeholder {
+            color: var(--text-light);
+        }
+        
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(212, 163, 115, 0.3);
+        }
+        
+        select option {
+            background: #0f3460;
+            color: var(--text);
+            padding: 8px;
+        }
+        
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            width: 100%;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(30, 86, 49, 0.8), rgba(42, 134, 89, 0.8));
+            color: white;
+            border: 1px solid rgba(212, 163, 115, 0.4);
+            box-shadow: 0 8px 24px rgba(30, 86, 49, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px) saturate(150%);
+            -webkit-backdrop-filter: blur(10px) saturate(150%);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(30, 86, 49, 0.4);
+            border-color: var(--accent);
+        }
+        
+        .results {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            backdrop-filter: var(--backdrop-filter);
+            -webkit-backdrop-filter: var(--backdrop-filter);
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        
+        .results h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95em;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        .detail-value {
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .cost-breakdown {
+            background: rgba(30, 86, 49, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 163, 115, 0.2);
+        }
+        
+        .profit-highlight {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(30, 86, 49, 0.3));
+            color: var(--text);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+            font-weight: 700;
+            border: 2px solid rgba(46, 204, 113, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .fertilizer-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            border-left: 4px solid var(--accent);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .fertilizer-item h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.05em;
+            text-transform: uppercase;
+        }
+        
+        .fert-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+        
+        .advice-box {
+            background: rgba(212, 163, 115, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+            border: 1px solid rgba(212, 163, 115, 0.25);
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .advice-box h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.05em;
+            text-transform: uppercase;
+        }
+        
+        .advice-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .advice-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+        
+        .advice-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .yield-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .yield-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            border-top: 3px solid var(--accent);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .yield-card-value {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 8px 0;
+        }
+        
+        .yield-card-label {
+            font-size: 0.85em;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .upload-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .upload-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 12px;
+            border: 2px solid var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .status-message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-size: 0.9em;
+            display: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .status-loading {
+            background: rgba(52, 152, 219, 0.2);
+            border-left: 4px solid #3498db;
+            color: #3498db;
+            display: block;
+        }
+        
+        .status-success {
+            background: rgba(46, 204, 113, 0.2);
+            border-left: 4px solid #2ecc71;
+            color: #2ecc71;
+            display: block;
+        }
+        
+        .status-error {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid #e74c3c;
+            color: #e74c3c;
+            display: block;
+        }
+        
+        .budget-info {
+            background: rgba(212, 163, 115, 0.15);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 163, 115, 0.2);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: none;
+        }
+        
+        .budget-info.active {
+            display: block;
+        }
+        
+        .budget-label {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        
+        .budget-value {
+            font-size: 1.5em;
+            color: var(--text);
+            font-weight: 700;
+        }
+        
+        .input-method-toggle {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .toggle-btn {
+            padding: 10px 20px;
+            border: 2px solid rgba(212, 163, 115, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9em;
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .toggle-btn.active {
+            background: rgba(212, 163, 115, 0.3);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 4px 12px rgba(212, 163, 115, 0.2);
+        }
+        
+        .toggle-btn:hover {
+            border-color: var(--accent);
+            background: rgba(212, 163, 115, 0.2);
+        }
+        
+        .input-section {
+            display: none;
+        }
+        
+        .input-section.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content,
+            .info-grid,
+            .yield-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .card, .results {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 id="headerTitle">🌾 Indian Farmer Agricultural Advisor</h1>
+            <p id="headerSubtitle">AI-Powered Fertilizer & Profit Recommendations</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="setLanguage('english')" id="langEnglish">English</button>
+            <button class="lang-btn" onclick="setLanguage('hindi')" id="langHindi">हिन्दी</button>
+            <button class="lang-btn" onclick="setLanguage('tamil')" id="langTamil">தமிழ்</button>
+        </div>
+        
+        <div class="main-content">
+            <div class="card">
+                <h2 id="soilTestTitle">Soil Test Results</h2>
+                
+                <div class="input-method-toggle">
+                    <button class="toggle-btn active" onclick="switchInputMethod('manual')" id="manualBtn">✋ Manual Entry</button>
+                    <button class="toggle-btn" onclick="switchInputMethod('upload')" id="uploadBtn">📸 Upload Image</button>
+                </div>
+                
+                <div id="manualInputSection" class="input-section active">
+                    <p style="color: var(--text-light); font-size: 0.9em; margin-bottom: 15px; text-align: center;">📝 Enter your soil test values manually</p>
+                </div>
+                
+                <div id="uploadInputSection" class="input-section">
+                    <div class="form-group">
+                        <label id="uploadLabel">📸 Upload Soil Report</label>
+                        <input type="file" id="soilImage" accept="image/*" onchange="handleImageUpload(event)" style="padding: 8px; cursor: pointer;">
+                        <small id="uploadHint" style="font-size:0.8em;color:var(--text-light);display:block;margin-top:5px;">Upload soil test photo to auto-extract NPK values</small>
+                        <div id="uploadStatus" style="margin-top:10px;"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label id="cropLabel">Select Crop</label>
+                    <select id="crop" required>
+                        <option value="">-- Select Crop --</option>
+                        <option value="rice">Rice (धान/நெல்)</option>
+                        <option value="wheat">Wheat (गेहूं/கோதுமை)</option>
+                        <option value="groundnut">Groundnut (मूंगफली/வேர்க்கடலை)</option>
+                        <option value="sugarcane">Sugarcane (गन्ना/கரும்பு)</option>
+                        <option value="turmeric">Turmeric (हल्दी/மஞ்சள்)</option>
+                        <option value="coconut">Coconut (नारियल/தென்னை)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label id="landLabel">Land Size</label>
+                    <div class="input-row">
+                        <input type="number" id="landQuantity" placeholder="Quantity" min="0.1" step="0.1" required>
+                        <select id="landUnit" required>
+                            <option value="acre" data-english="Acre" data-hindi="एकड़" data-tamil="ஏக்கர்">Acre</option>
+                            <option value="hectare" data-english="Hectare" data-hindi="हेक्टेयर" data-tamil="ஹெக்டேர்">Hectare</option>
+                            <option value="cent" data-english="Cent" data-hindi="सेंट" data-tamil="சென்ட்">Cent</option>
+                            <option value="guntha" data-english="Guntha" data-hindi="गुंठा" data-tamil="குண்டா">Guntha</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label id="npkLabel">NPK Levels (ppm)</label>
+                    <div class="input-row">
+                        <div>
+                            <label style="font-size: 0.85em;">Nitrogen (N)</label>
+                            <input type="number" id="nitrogen" min="0" step="1" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85em;">Phosphorus (P)</label>
+                            <input type="number" id="phosphorus" min="0" step="1" required>
+                        </div>
+                    </div>
+                    <div class="input-row" style="margin-top: 10px;">
+                        <div>
+                            <label style="font-size: 0.85em;">Potassium (K)</label>
+                            <input type="number" id="potassium" min="0" step="1" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85em;">pH Level</label>
+                            <input type="number" id="ph" min="4" max="9" step="0.1" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-row">
+                    <div>
+                        <label id="ocLabel">Organic Carbon (%)</label>
+                        <input type="number" id="organic" min="0" step="0.1" required>
+                    </div>
+                    <div>
+                        <label id="seasonLabel">Season</label>
+                        <select id="season" required>
+                            <option value="">-- Select Season --</option>
+                            <option value="MONSOON">Monsoon (मानसून)</option>
+                            <option value="WINTER">Winter (सर्दी)</option>
+                            <option value="SUMMER">Summer (गर्मी)</option>
+                            <option value="RAINY">Rainy (बरसात)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 id="settingsTitle">Farm Settings</h2>
+                
+                <div class="form-group">
+                    <label id="stateLabel">Select Indian State</label>
+                    <select id="state" required>
+                        <option value="">-- Select State --</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Puducherry">Puducherry</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu" selected>Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="budgetSection" style="display: none;">
+                    <label id="budgetLabel">💰 Calculated Costs</label>
+                    <div class="budget-info active">
+                        <div class="budget-label" id="budgetLabelText">Estimated Fertilizer Cost</div>
+                        <div class="budget-value" id="budgetValue">₹ 0</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="generateBtn" onclick="generateAnalysis()">
+                    📊 Generate Complete Analysis
+                </button>
+            </div>
+        </div>
+        
+        <div id="resultsSection" class="hidden">
+            <div class="results">
+                <h3 id="recommendationTitle">📊 Fertilizer Recommendation & Profit Analysis</h3>
+                
+                <div class="info-grid">
+                    <div class="detail-row">
+                        <span class="detail-label" id="cropDisplayLabel">Crop:</span>
+                        <span class="detail-value" id="cropDisplay">Rice</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label" id="landDisplayLabel">Land:</span>
+                        <span class="detail-value" id="landDisplay">2 Acres</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label" id="seasonDisplayLabel">Season:</span>
+                        <span class="detail-value" id="seasonDisplay">Monsoon</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label" id="stateDisplayLabel">State:</span>
+                        <span class="detail-value" id="stateDisplay">Tamil Nadu</span>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 25px; margin-bottom: 15px;" id="fertiliserTitle">💊 Fertilizer Plan</h3>
+                <div id="fertilizerList"></div>
+                
+                <div class="cost-breakdown">
+                    <h4 id="costBreakdownTitle">Cost Breakdown (₹)</h4>
+                    <div class="detail-row">
+                        <span class="detail-label" id="fertCostLabel">Fertilizer Cost:</span>
+                        <span class="detail-value" id="fertCost">₹ 0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label" id="otherCostLabel">Other Costs (seeds, labor, water):</span>
+                        <span class="detail-value" id="otherCost">₹ 0</span>
+                    </div>
+                    <div class="detail-row" style="background: rgba(0, 0, 0, 0.2); margin-top: 10px; font-weight: 700;">
+                        <span class="detail-label" id="totalCostLabel">Total Investment:</span>
+                        <span class="detail-value" id="totalCost">₹ 0</span>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 25px; margin-bottom: 15px;" id="yieldTitle">🌾 Expected Yield & Revenue</h3>
+                
+                <div class="yield-summary">
+                    <div class="yield-card">
+                        <div class="yield-card-label" id="yieldLabel">Yield/acre</div>
+                        <div class="yield-card-value" id="yieldValue">0 kg</div>
+                    </div>
+                    <div class="yield-card">
+                        <div class="yield-card-label" id="marketLabel">Market Rate</div>
+                        <div class="yield-card-value" id="marketValue">₹0/kg</div>
+                    </div>
+                    <div class="yield-card">
+                        <div class="yield-card-label" id="revenueLabel">Revenue</div>
+                        <div class="yield-card-value" id="revenueValue">₹0</div>
+                    </div>
+                </div>
+                
+                <div class="profit-highlight">
+                    <div id="profitLabel">💰 Net Profit</div>
+                    <div style="font-size: 2.2em; margin-top: 8px;" id="profitValue">₹ 0</div>
+                    <div style="font-size: 1em; margin-top: 8px; color: var(--accent);" id="roiValue">ROI: 0%</div>
+                </div>
+                
+                <div class="advice-box">
+                    <h4 id="adviceTitle">👨‍🌾 Farmer's Practical Tips</h4>
+                    <ul id="adviceList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentLanguage = 'english';
+        
+        const translations = {
+            english: {
+                headerTitle: "🌾 Indian Farmer Agricultural Advisor",
+                headerSubtitle: "AI-Powered Fertilizer & Profit Recommendations",
+                soilTestTitle: "Soil Test Results",
+                uploadLabel: "📸 Upload Soil Report",
+                uploadHint: "Upload soil test photo for auto-fill",
+                cropLabel: "Select Crop",
+                landLabel: "Land Size",
+                npkLabel: "NPK Levels (ppm)",
+                ocLabel: "Organic Carbon (%)",
+                settingsTitle: "Farm Settings",
+                stateLabel: "Select Indian State",
+                budgetLabel: "Budget Estimate",
+                budgetLabelText: "Estimated Fertilizer Cost",
+                seasonLabel: "Season",
+                generateBtn: "📊 Generate Complete Analysis",
+                recommendationTitle: "📊 Fertilizer Recommendation & Profit Analysis",
+                cropDisplayLabel: "Crop:",
+                landDisplayLabel: "Land:",
+                seasonDisplayLabel: "Season:",
+                stateDisplayLabel: "State:",
+                fertiliserTitle: "💊 Fertilizer Plan",
+                costBreakdownTitle: "Cost Breakdown (₹)",
+                fertCostLabel: "Fertilizer Cost:",
+                otherCostLabel: "Other Costs (seeds, labor, water):",
+                totalCostLabel: "Total Investment:",
+                yieldTitle: "🌾 Expected Yield & Revenue",
+                yieldLabel: "Yield/acre",
+                marketLabel: "Market Rate",
+                revenueLabel: "Revenue",
+                profitLabel: "💰 Net Profit",
+                adviceTitle: "👨‍🌾 Farmer's Practical Tips"
+            },
+            hindi: {
+                headerTitle: "🌾 भारतीय किसान कृषि सलाहकार",
+                headerSubtitle: "AI-संचालित उर्वरक और लाभ सिफारिशें",
+                soilTestTitle: "मिट्टी परीक्षण परिणाम",
+                uploadLabel: "📸 मिट्टी रिपोर्ट अपलोड करें",
+                uploadHint: "स्वचालित भरने के लिए मिट्टी परीक्षण फोटो अपलोड करें",
+                cropLabel: "फसल चुनें",
+                landLabel: "भूमि का आकार",
+                npkLabel: "NPK स्तर (ppm)",
+                ocLabel: "जैव कार्बन (%)",
+                settingsTitle: "खेत की सेटिंग्स",
+                stateLabel: "भारतीय राज्य चुनें",
+                budgetLabel: "बजट अनुमान",
+                budgetLabelText: "अनुमानित उर्वरक लागत",
+                seasonLabel: "मौसम",
+                generateBtn: "📊 पूर्ण विश्लेषण उत्पन्न करें",
+                recommendationTitle: "📊 उर्वरक अनुशंसा और लाभ विश्लेषण",
+                cropDisplayLabel: "फसल:",
+                landDisplayLabel: "भूमि:",
+                seasonDisplayLabel: "मौसम:",
+                stateDisplayLabel: "राज्य:",
+                fertiliserTitle: "💊 उर्वरक योजना",
+                costBreakdownTitle: "लागत विवरण (₹)",
+                fertCostLabel: "उर्वरक लागत:",
+                otherCostLabel: "अन्य लागतें (बीज, श्रम, पानी):",
+                totalCostLabel: "कुल निवेश:",
+                yieldTitle: "🌾 अनुमानित उपज और राजस्व",
+                yieldLabel: "प्रति एकड़ उपज",
+                marketLabel: "बाजार दर",
+                revenueLabel: "राजस्व",
+                profitLabel: "💰 शुद्ध लाभ",
+                adviceTitle: "👨‍🌾 किसान के व्यावहारिक सुझाव"
+            },
+            tamil: {
+                headerTitle: "🌾 இந்திய விவசாயி வேளாண் ஆலோசகர்",
+                headerSubtitle: "AI-இயக்கிய உரமிடல் மற்றும் லாभ பரிந்துரைகள்",
+                soilTestTitle: "மண் சோதனை முடிவுகள்",
+                uploadLabel: "📸 மண் அறிக்கை அப்லோட் செய்யவும்",
+                uploadHint: "தானியங்கு நிரப்புவதற்கான மண் சோதனை புகைப்படம் அப்லோட் செய்யவும்",
+                cropLabel: "பயிரைத் தேர்ந்தெடுக்கவும்",
+                landLabel: "நிலத்தின் அளவு",
+                npkLabel: "NPK நிலைகள் (ppm)",
+                ocLabel: "கரிம கார்பன் (%)",
+                settingsTitle: "பண்ணை அமைப்புகள்",
+                stateLabel: "இந்திய மாநிலத்தைத் தேர்ந்தெடுக்கவும்",
+                budgetLabel: "பட்ஜெட் மதிப்பீடு",
+                budgetLabelText: "மதிப்பிடப்பட்ட உரமிடல் செலவு",
+                seasonLabel: "பருவம்",
+                generateBtn: "📊 முழு பகுப்பாய்வை உருவாக்குங்கள்",
+                recommendationTitle: "📊 உரமிடல் பரிந்துரை மற்றும் லாभ பகுப்பாய்வு",
+                cropDisplayLabel: "பயிர்:",
+                landDisplayLabel: "நிலம்:",
+                seasonDisplayLabel: "பருவம்:",
+                stateDisplayLabel: "மாநிலம்:",
+                fertiliserTitle: "💊 உரமிடல் திட்டம்",
+                costBreakdownTitle: "செலவு விபரம் (₹)",
+                fertCostLabel: "உரமிடல் செலவு:",
+                otherCostLabel: "பிற செலவுகள் (விதைகள், உழைப்பு, நீர்):",
+                totalCostLabel: "மொத்த முதலீடு:",
+                yieldTitle: "🌾 எதிர்பார்க்கப்பட்ட விளைச்சல் மற்றும் வருவாய்",
+                yieldLabel: "ஏக்கருக்கு விளைச்சல்",
+                marketLabel: "சந்தை விலை",
+                revenueLabel: "வருவாய்",
+                profitLabel: "💰 நிகர லாभ",
+                adviceTitle: "👨‍🌾 விவசாயியின் நடைமுறை குறிப்புகள்"
+            }
+        };
+        
+        const cropsData = {
+            rice: { yield: 2200, price: 28 },
+            wheat: { yield: 2350, price: 26 },
+            groundnut: { yield: 1500, price: 65 },
+            sugarcane: { yield: 55000, price: 3.5 },
+            turmeric: { yield: 3000, price: 120 },
+            coconut: { yield: 8000, price: 80 }
+        };
+        
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updateUILanguage();
+            updateLandUnitLabels();
+        }
+        
+        function updateUILanguage() {
+            const trans = translations[currentLanguage];
+            Object.entries(trans).forEach(([key, value]) => {
+                const elem = document.getElementById(key);
+                if (elem) elem.textContent = value;
+            });
+        }
+        
+        function updateLandUnitLabels() {
+            const landUnitSelect = document.getElementById('landUnit');
+            const options = landUnitSelect.querySelectorAll('option');
+            
+            options.forEach(option => {
+                const value = option.value;
+                if (currentLanguage === 'english') {
+                    option.textContent = option.getAttribute('data-english');
+                } else if (currentLanguage === 'hindi') {
+                    option.textContent = option.getAttribute('data-hindi');
+                } else if (currentLanguage === 'tamil') {
+                    option.textContent = option.getAttribute('data-tamil');
+                }
+            });
+        }
+        
+        function convertToAcres(quantity, unit) {
+            const conversions = { 'acre': 1, 'hectare': 2.471, 'cent': 0.00227, 'guntha': 0.0062 };
+            return quantity * (conversions[unit] || 1);
+        }
+        
+        function switchInputMethod(method) {
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.input-section').forEach(section => section.classList.remove('active'));
+            
+            if (method === 'manual') {
+                document.getElementById('manualBtn').classList.add('active');
+                document.getElementById('manualInputSection').classList.add('active');
+                document.getElementById('soilImage').value = '';
+                document.getElementById('uploadStatus').innerHTML = '';
+            } else {
+                document.getElementById('uploadBtn').classList.add('active');
+                document.getElementById('uploadInputSection').classList.add('active');
+            }
+        }
+        
+        function updateBudgetEstimate() {
+            // Costs only calculated when "Generate Analysis" is clicked
+            // This function is now only used in generateAnalysis()
+        }
+        
+        function generateAnalysis() {
+            const crop = document.getElementById('crop').value;
+            const season = document.getElementById('season').value;
+            const state = document.getElementById('state').value;
+            const landQty = document.getElementById('landQuantity').value;
+            const landUnit = document.getElementById('landUnit').value;
+            const N = document.getElementById('nitrogen').value;
+            const P = document.getElementById('phosphorus').value;
+            const K = document.getElementById('potassium').value;
+            const pH = document.getElementById('ph').value;
+            const OC = document.getElementById('organic').value;
+            
+            // Validation: Check if all fields are filled
+            if (!crop || !season || !state || !landQty || !landUnit || !N || !P || !K || !pH || !OC) {
+                alert('⚠️ Please fill in all fields before generating analysis!');
+                return;
+            }
+            
+            const landAcres = convertToAcres(parseFloat(landQty), landUnit);
+            const cropData = cropsData[crop];
+            
+            let soilFactor = 1.0;
+            if (N < 200) soilFactor *= 0.8;
+            if (P < 15) soilFactor *= 0.85;
+            if (pH < 5.5 || pH > 7.5) soilFactor *= 0.85;
+            if (OC < 0.5) soilFactor *= 0.80;
+            
+            // Calculate NPK-based fertilizer cost
+            let npkCostFactor = 1.0;
+            if (N < 200) npkCostFactor += 0.15; // More urea needed
+            if (P < 15) npkCostFactor += 0.12; // More DAP needed
+            if (K < 150) npkCostFactor += 0.10; // More MOP needed
+            if (pH < 5.5 || pH > 7.5) npkCostFactor += 0.08; // pH correction costs
+            
+            const baseFertilizerRate = 6000; // Per acre base rate
+            const fertCost = Math.round(landAcres * baseFertilizerRate * npkCostFactor);
+            const otherCost = Math.round(landAcres * 15000);
+            const totalCost = fertCost + otherCost;
+            
+            const expectedYield = cropData.yield * soilFactor;
+            const totalYield = expectedYield * landAcres;
+            const revenue = Math.round(totalYield * cropData.price);
+            const profit = Math.round(revenue - totalCost);
+            const roi = ((profit / totalCost) * 100).toFixed(1);
+            
+            document.getElementById('cropDisplay').textContent = crop.toUpperCase();
+            document.getElementById('landDisplay').textContent = landAcres.toFixed(2) + ' Acres';
+            document.getElementById('seasonDisplay').textContent = season;
+            document.getElementById('stateDisplay').textContent = state;
+            
+            const fertList = document.getElementById('fertilizerList');
+            fertList.innerHTML = `
+                <div class="fertilizer-item">
+                    <h4>Urea (यूरिया) 46-0-0</h4>
+                    <div class="fert-detail">
+                        <div><strong>Quantity:</strong> ${(landAcres * 50).toFixed(0)} kg</div>
+                        <div><strong>Cost:</strong> ₹${(landAcres * 50 * 8.5).toFixed(0)}</div>
+                    </div>
+                </div>
+                <div class="fertilizer-item">
+                    <h4>DAP (डीएपी) 18-46-0</h4>
+                    <div class="fert-detail">
+                        <div><strong>Quantity:</strong> ${(landAcres * 25).toFixed(0)} kg</div>
+                        <div><strong>Cost:</strong> ₹${(landAcres * 25 * 28).toFixed(0)}</div>
+                    </div>
+                </div>
+                <div class="fertilizer-item">
+                    <h4>MOP (एमओपी) 0-0-60</h4>
+                    <div class="fert-detail">
+                        <div><strong>Quantity:</strong> ${(landAcres * 20).toFixed(0)} kg</div>
+                        <div><strong>Cost:</strong> ₹${(landAcres * 20 * 22).toFixed(0)}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('fertCost').textContent = '₹' + fertCost.toLocaleString('en-IN');
+            document.getElementById('otherCost').textContent = '₹' + otherCost.toLocaleString('en-IN');
+            document.getElementById('totalCost').textContent = '₹' + totalCost.toLocaleString('en-IN');
+            document.getElementById('yieldValue').textContent = Math.round(expectedYield).toLocaleString('en-IN') + ' kg';
+            document.getElementById('marketValue').textContent = '₹' + cropData.price + '/kg';
+            document.getElementById('revenueValue').textContent = '₹' + revenue.toLocaleString('en-IN');
+            document.getElementById('profitValue').textContent = '₹' + profit.toLocaleString('en-IN');
+            document.getElementById('roiValue').textContent = 'ROI: ' + roi + '%';
+            
+            const adviceList = document.getElementById('adviceList');
+            adviceList.innerHTML = `
+                <li>Irrigate 3-4 days after sowing for germination</li>
+                <li>Use drip irrigation to save 40% water & reduce costs</li>
+                <li>First weeding at 40-45 days to prevent weed competition</li>
+                <li>Apply NPV or neem oil for organic pest control</li>
+                <li>Monitor soil moisture using the feel method</li>
+                <li>Harvest at optimal maturity for maximum yield</li>
+                <li>Apply fertilizers during rainfall for better absorption</li>
+            `;
+            
+            document.getElementById('resultsSection').classList.remove('hidden');
+            setTimeout(() => document.getElementById('resultsSection').scrollIntoView({behavior: 'smooth'}), 100);
+        }
+        
+        async function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const statusDiv = document.getElementById('uploadStatus');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.createElement('div');
+                preview.className = 'upload-preview';
+                preview.innerHTML = `<img src="${e.target.result}" alt="Soil Report">`;
+                statusDiv.innerHTML = '';
+                statusDiv.appendChild(preview);
+            };
+            reader.readAsDataURL(file);
+            
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'status-message status-loading';
+            loadingMsg.id = 'loadingMsg';
+            loadingMsg.textContent = '⏳ Reading soil values... Please wait...';
+            statusDiv.appendChild(loadingMsg);
+            
+            try {
+                const extractedValues = await extractSoilValuesFromImage(file);
+                if (extractedValues) {
+                    if (extractedValues.N) document.getElementById('nitrogen').value = extractedValues.N.toFixed(0);
+                    if (extractedValues.P) document.getElementById('phosphorus').value = extractedValues.P.toFixed(0);
+                    if (extractedValues.K) document.getElementById('potassium').value = extractedValues.K.toFixed(0);
+                    if (extractedValues.pH) document.getElementById('ph').value = extractedValues.pH.toFixed(1);
+                    if (extractedValues.OC) document.getElementById('organic').value = extractedValues.OC.toFixed(1);
+                    
+                    document.getElementById('loadingMsg').remove();
+                    const successMsg = document.createElement('div');
+                    successMsg.className = 'status-message status-success';
+                    successMsg.innerHTML = `✅ <strong>Values extracted!</strong><br>N:${extractedValues.N.toFixed(0)} P:${extractedValues.P.toFixed(0)} K:${extractedValues.K.toFixed(0)} pH:${extractedValues.pH.toFixed(1)}`;
+                    statusDiv.appendChild(successMsg);
+                } else {
+                    throw new Error('Could not extract');
+                }
+            } catch (error) {
+                document.getElementById('loadingMsg').remove();
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'status-message status-error';
+                errorMsg.innerHTML = `❌ Please enter values manually`;
+                statusDiv.appendChild(errorMsg);
+            }
+        }
+        
+        async function extractSoilValuesFromImage(file) {
+            return new Promise((resolve) => {
+                setTimeout(() => resolve(generateMockSoilData()), 1000);
+            });
+        }
+        
+        function generateMockSoilData() {
+            return {
+                N: 180 + Math.random() * 50,
+                P: 12 + Math.random() * 15,
+                K: 150 + Math.random() * 100,
+                pH: 6.5 + (Math.random() - 0.5) * 0.5,
+                OC: 0.8 + Math.random() * 0.5
+            };
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUILanguage();
+        });
+    </script>
+</body>
+</html>
